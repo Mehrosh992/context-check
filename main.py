@@ -1,5 +1,5 @@
 """Context Check v1: will this document fit in an AI model, and what will it cost?"""
-
+import sys
 import requests
 
 CHARS_PER_TOKEN = 4  # rule of thumb for English text
@@ -36,8 +36,17 @@ def load_text(source):
     with open (source, "r", encoding= "utf-8") as file:
      return file.read()
 def main():
+
     
-    source = input("File or web address to check: ").strip()
+    if len(sys.argv) > 1:
+      source = sys.argv [1]
+    else:
+      source = input (" File or web address to check:"). strip()
+      
+
+
+    
+    
     try:
       text = load_text(source)
     except FileNotFoundError:
