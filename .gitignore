@@ -1,6 +1,8 @@
 venv/
+.venv/
+venv313/
 __pycache__/
+*.pyc
 .env
 .DS_Store
-report.json
 report.json
